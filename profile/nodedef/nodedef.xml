@@ -1,0 +1,80 @@
+<nodedefs>
+  <nodedef id="amcontroller" nls="amcontroller">
+    <sts>
+      <st id="ST" editor="CTL" />
+      <st id="GV0" editor="VALID" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="DISCOVER" />
+        <cmd id="QUERY" />
+      </accepts>
+    </cmds>
+  </nodedef>
+  <nodedef id="amdevice" nls="amdevice">
+    <sts>
+      <st id="ST" editor="VALID" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+      </accepts>
+    </cmds>
+  </nodedef>
+  <nodedef id="ambinin" nls="ambinin">
+    <sts>
+      <st id="ST" editor="VALID" />
+      <st id="GV0" editor="BINARY" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+      </accepts>
+    </cmds>
+  </nodedef>
+  <nodedef id="ambinout" nls="ambinout">
+    <sts>
+      <st id="ST" editor="VALID" />
+      <st id="GV0" editor="BINARY" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+        <cmd id="SET">
+          <p id="" editor="BINARY" init="GV0" />
+        </cmd>
+      </accepts>
+    </cmds>
+  </nodedef>
+  <nodedef id="amnumin" nls="amnumin">
+    <sts>
+      <st id="ST" editor="VALID" />
+      <st id="GV0" editor="NUMBER" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+      </accepts>
+    </cmds>
+  </nodedef>
+  <nodedef id="amnumout" nls="amnumout">
+    <sts>
+      <st id="ST" editor="VALID" />
+      <st id="GV0" editor="NUMBER" />
+    </sts>
+    <cmds>
+      <sends />
+      <accepts>
+        <cmd id="QUERY" />
+        <cmd id="SET">
+          <p id="" editor="NUMBER" init="GV0" />
+        </cmd>
+      </accepts>
+    </cmds>
+  </nodedef>
+</nodedefs>

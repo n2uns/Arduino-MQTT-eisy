@@ -113,3 +113,7 @@ synthetic MQTT messages and do not run a real broker or contact devices.
 - No ESP32 log files, flash/EEPROM writes for logs, or large RAM log-history buffers. Capture serial output on the development computer when required.
 - Never log credentials or secrets. Avoid repeated unchanged values. Rate-limit diagnostics and avoid blocking the main control loop on serial output.
 - eisy plugin logs are separate from device diagnostics. Independent local ESP32 operation must continue if eisy or the broker is unavailable.
+
+## v0.2.0 bench implementation update
+
+The firmware now uses a 15-second periodic full snapshot as heartbeat; the plugin uses a configurable 45-second state timeout by default. A separate FreeRTOS MQTT task keeps socket waits out of the application loop. A bounded queue hands output requests to the application, with boot session checking and short local queue expiry. The prototype implements up to 32 firmware channels (within its 8192-byte buffer), generic numeric/binary IoX channel nodes, and a separate validity driver. Full production replay protection and semantic UOM mapping are not implemented. Static checks and simulated message tests have passed; live transport, registration and ESP32 compilation are still pending.

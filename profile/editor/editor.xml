@@ -1,0 +1,14 @@
+<editors>
+  <editor id="VALID">
+    <range uom="25" min="0" max="1" nls="NLSIX_VALID" />
+  </editor>
+  <editor id="BINARY">
+    <range uom="78" subset="0,100" />
+  </editor>
+  <editor id="NUMBER">
+    <range uom="56" min="-1000000" max="1000000" prec="2" />
+  </editor>
+  <editor id="CTL">
+    <range uom="25" min="0" max="2" nls="NLSIX_CTL" />
+  </editor>
+</editors>

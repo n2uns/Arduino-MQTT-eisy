@@ -11,3 +11,8 @@ logs/
 data/
 persist/
 .pytest_cache/
+
+# Local ESP32 credentials and generated packages
+secrets.h
+dist/
+firmware/**/build/

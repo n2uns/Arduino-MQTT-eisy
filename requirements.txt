@@ -1,0 +1,2 @@
+udi_interface>=3.4.10
+paho-mqtt>=2.1,<3

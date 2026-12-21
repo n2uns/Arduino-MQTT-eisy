@@ -1,4 +1,12 @@
-# Arduino-MQTT-eisy — v0.1.0 development checkpoint
+# Arduino-MQTT-eisy — v0.2.0 bench candidate
+
+**Development only.** This branch contains the Python eisy plugin, MQTT transport, legacy and ESP32 v2 protocol handlers, static IoX profiles and a reusable ESP32 Arduino library. It has not been installed on a real eisy or compiled for ESP32 in this environment.
+
+Start with [BENCH_TEST.md](BENCH_TEST.md) and [POLYGLOT_CONFIG.md](POLYGLOT_CONFIG.md). The [firmware library](firmware/ISYarduino/README.md) includes a no-GPIO bench sketch. Build separate, allowlisted packages with `python3 build_packages.py`. Run the focused Python verification with `python3 -m unittest discover -s tests -v`.
+
+One controller manages separate device parents and discovered channel child nodes. Legacy and v2 devices can coexist. Serial-only ESP32 diagnostics, default read-only configuration, feedback-driven output status, and a 15-second full snapshot/45-second stale-state timeout are the initial bench design. The older firmware library remains unchanged; this v2 library is a separate implementation. The new registration descriptor and static profiles require verification on the target PG3x/eisy-ai version before installing.
+
+## Previous v0.1.0 baseline and original design notes
 
 ## Objective
 
