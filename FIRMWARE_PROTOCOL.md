@@ -105,3 +105,11 @@ message routing, negative sensor values, extended channel IDs, explicit
 read-only mode, snapshot readiness, duplicate/gap handling, boot and
 reconnection behavior, and invalid protocol/version handling. Tests use
 synthetic MQTT messages and do not run a real broker or contact devices.
+
+## ESP32 serial diagnostics (operator-approved)
+
+- Serial-only diagnostics, configurable OFF / NORMAL / DEBUG levels.
+- Include millis() timestamps, startup firmware version, Wi-Fi/MQTT lifecycle, discovery, errors and reconnects. DEBUG adds channel changes, command reception and reported feedback.
+- No ESP32 log files, flash/EEPROM writes for logs, or large RAM log-history buffers. Capture serial output on the development computer when required.
+- Never log credentials or secrets. Avoid repeated unchanged values. Rate-limit diagnostics and avoid blocking the main control loop on serial output.
+- eisy plugin logs are separate from device diagnostics. Independent local ESP32 operation must continue if eisy or the broker is unavailable.
