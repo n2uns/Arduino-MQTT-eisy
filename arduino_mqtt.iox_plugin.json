@@ -1,6 +1,6 @@
 {
   "plugin": {
-    "name": "Arduino-MQTT-eisy",
+    "name": "Arduino-MQTT",
     "description": "Multi-device Arduino and ESP32 MQTT plugin",
     "publisher": "Kevin Graff",
     "language": "python3",
@@ -20,7 +20,7 @@
       "udi_interface>=3.4.10",
       "paho-mqtt>=2.1,<3"
     ],
-    "version": "0.2.0"
+    "version": "0.2.1"
   },
   "editors": [],
   "nodedefs": [

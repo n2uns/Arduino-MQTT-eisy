@@ -16,3 +16,9 @@ persist/
 secrets.h
 dist/
 firmware/**/build/
+
+# Local eisy dependencies and credentials
+vendor/
+*.cert
+*.key
+*.bak

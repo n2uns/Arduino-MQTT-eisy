@@ -1,17 +1,15 @@
-# v0.2.0 bench verification — not installed
+# v0.2.1 bench verification — first live run complete
 
-Target: IoX 6.1.2_18, PG3x 3.4.31, eisy-ai 2.7.5 Beta.
-This candidate was assembled using the UDI interface API and the eisy-ai
-plugin example. Exact package registration and profile loading on that
-eisy still need verification. The .iox_plugin.json descriptor supplies
-registration metadata; static profile XML supplies the IoX node definitions.
-If the new generator insists on regenerating a profile from its descriptor,
-do not overwrite these checked-in profiles; first review the registration
-workflow. This is not yet a store package or production release.
+The first local eisy installation, broker connection, profile installation
+and single ESP32 bench operation were confirmed on 2027-01-01, using 0.2.0
+with the manual vendor-path correction. Version 0.2.1 incorporates this fix.
+See INSTALL.md and PROJECT_STATUS.md for exact details. This is not a store
+package or production release. Do not overwrite the static profile with a
+generator. Remaining check items below are not yet confirmed on hardware.
 
 ## Preparation
 1. Leave the original installed plugin and all real devices unchanged.
-2. Review the files on the v0.2-development branch. Use a separate plugin
+2. Review the public preview source. Use a separate plugin
    slot and an isolated MQTT test topic namespace with appropriate broker ACLs.
 3. Confirm the actual broker hostname and listener port, and whether TLS
    and authentication are required. The default is 1883, not the legacy
@@ -20,7 +18,7 @@ workflow. This is not yet a store package or production release.
    ESP32 Arduino core, ArduinoJson 7 and PubSubClient 2.8. Copy the example
    secrets to secrets.h locally. Use bench/esp32-a and bench/esp32-b on the
    two spare boards. The example drives no physical GPIO.
-5. Register/install the plugin in the separate slot only when Kevin approves.
+5. Register/install the plugin in a separate unused slot only with operator approval.
    Configure both topics with protocol 2 and outputs_enabled false.
 
 ## Focused smoke checks
@@ -44,9 +42,8 @@ workflow. This is not yet a store package or production release.
   on the computer if needed. Do not write logs on the ESP32.
 
 ## Known limits
-No real broker, ESP32 compiler or live IoX was available for this development
-checkpoint. Python tests and static checks are not hardware or registration
-verification. Channel profiles are static generic numeric/binary types with
+The initial live startup and one-board bench run are verified; the repackaged
+0.2.1 installation and remaining hardware checks are not yet verified. Channel profiles are static generic numeric/binary types with
 device parents and dynamically created per-channel children; semantic UOM
 mapping is deferred. Numeric display range is +/-1000000 with two decimals.
 The plugin never auto-deletes an existing node; removed channels are marked

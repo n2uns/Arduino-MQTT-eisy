@@ -1,0 +1,2 @@
+e66e3b64eb596e7c651cb99967be00a28e80cfc7871f090c027fd71d76e6c10c  Arduino-MQTT-eisy-0.2.1-bench.zip
+3ffdd7ba7f65a531170417c33ddcff22b22f38d834752586a6b4c4decafc1084  ISYarduino-2.0.0-bench.zip

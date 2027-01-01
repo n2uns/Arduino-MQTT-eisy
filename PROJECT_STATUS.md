@@ -1,13 +1,39 @@
-# Project status — 2026-12-20
+# Project status — 2027-01-01
 
-- Baseline: v0.1.0; ten offline protocol unit tests passed on Python 3.12.
-- Target: Universal Devices eisy with eisy-ai 2.7.5 Beta (operator confirmed).
-- IoX: 6.1.2_18 (operator confirmed).
-- PG3x: 3.4.31 (operator confirmed).
-- Repository: private, separate from the original PG3 plugin.
-- v0.2 development checkpoint: 21 offline tests passed, including two in-process device simulators. The original v1 protocol stays unchanged; the new capability-driven ESP32 v2 protocol is provisional and opt-in per device. See FIRMWARE_PROTOCOL.md.
-- v0.2.0 bench candidate: plugin entry point, IoX controller and channel nodes, MQTT transport with subscription/reconnect and freshness handling, registration metadata and static profiles, reusable ESP32 v2 library and two-board simulated-I/O sketch implemented. 22 offline tests passed; Python compilation, profile cross-references, install script syntax and JSON parsing checked. No real MQTT/UDI dependencies or ESP32 toolchain present in this environment. No live install or compilation of firmware performed.
-- Next milestone: review and compile ESP32 sketch, verify registration/profile loading against IoX 6.1.2_18 / PG3x 3.4.31 / eisy-ai 2.7.5 Beta; validate real broker communication on isolated test topics, then perform the focused bench checklist in BENCH_TEST.md. Do not deploy to live devices.
-- Development approach (operator agreed): implement the complete working plugin and upgraded ESP32 library, using spare ESP32 boards for practical bench debugging. Keep automated tests focused on high-value regressions and failure modes (device isolation, command routing, reconnection and stale state); do not write a unit test for every function. Favor end-to-end smoke tests with debug logging and real hardware. Preserve local operation when eisy or MQTT is unavailable.
-- Existing firmware and installed PG3 plugin remain unchanged.
-- No hardware access or output commands without explicit operator authorization.
+## Verified in the owner's workshop
+
+- A local plugin registration succeeded after shortening its name to
+  Arduino-MQTT (15-character limit) and setting Run As to admin.
+- The development-mode installation did not install udi_interface; the service
+  explicitly launches system Python. Installing requirements into a private
+  vendor directory and adding that path to main.py fixed startup.
+- Python 3.12.14, udi_interface 3.4.10 and paho-mqtt 2.2.0 were used.
+- The local plugin connected to Polyglot's TLS MQTT broker, created its
+  controller node, installed static profiles, and received short/long polls.
+- The separate existing device broker listened on port 1884; local anonymous
+  connection and subscription succeeded. Both MQTT connections worked with
+  the configured test device; the controller reported broker readiness.
+- Owner reported the first ESP32 test worked and observed simulated
+  temperature feedback and the device display name.
+- The public API header and programming guide now document all methods,
+  parameters, lifetimes, request versus feedback, and serial diagnostics.
+
+## Public preview checkpoint
+
+- Plugin 0.2.1 folds the manual dependency-path correction into source and
+  provides a private-dependency installer; no protocol/profile behavior
+  changes from 0.2.0. Firmware remains 2.0.0.
+- Installation guide and complete reusable Arduino library + example are
+  included, with allowlisted downloadable packages. MIT license approved.
+- Offline tests: 22 passed against this candidate; Python syntax and both
+  ZIP archives verified. The updated
+  installation package still needs a complete repeat on an actual eisy.
+
+## Remaining hardware verification
+
+Multi-device isolation on two real ESP32s, broker/device disconnection and
+recovery, command delivery/actual feedback with simulated outputs, restart
+behavior, mixed legacy/v2 operation, and any physical output validation.
+No production release or store publication claimed. Preserve independent
+local application operation and do not operate physical outputs without
+explicit operator authorization. No flash logging on ESP32.

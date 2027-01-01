@@ -26,8 +26,10 @@ should use broker authentication and topic ACLs plus TLS where appropriate;
 pass an appropriately configured WiFiClientSecure to the library instead of
 WiFiClient. Do not expose a plaintext broker to the internet.
 
-Not yet compiled against an installed ESP32 Arduino toolchain; first bench
-verification must include compilation, flash and serial output inspection.
+A first ESP32 bench run was reported working by the project owner on
+2027-01-01. Complete the remaining multi-board, reconnection and simulated
+output checks before deploying to physical equipment. See the repository
+[installation guide](../../INSTALL.md) and [bench checklist](../../BENCH_TEST.md).
 
 ## Public API reference
 

@@ -7,9 +7,9 @@ ROOT=Path(__file__).resolve().parent
 OUT=ROOT/"dist"
 PLUGIN=["main.py","version.py","controller.py","transport.py","config.py","bridge.py",
         "protocol.py","install.sh","requirements.txt","arduino_mqtt.iox_plugin.json",
-        "README.md","POLYGLOT_CONFIG.md","BENCH_TEST.md","FIRMWARE_PROTOCOL.md",
+        "README.md","INSTALL.md","LICENSE","PROJECT_STATUS.md","POLYGLOT_CONFIG.md","BENCH_TEST.md","FIRMWARE_PROTOCOL.md",
         "profile/editor/editor.xml","profile/nodedef/nodedef.xml","profile/nls/en_us.txt"]
-FIRMWARE=["library.properties","README.md","src/ISYarduino.h","src/ISYarduino.cpp",
+FIRMWARE=["library.properties","README.md","LICENSE","src/ISYarduino.h","src/ISYarduino.cpp",
           "examples/BenchTest/BenchTest.ino","examples/BenchTest/secrets.example.h"]
 
 
