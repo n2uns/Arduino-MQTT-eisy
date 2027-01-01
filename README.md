@@ -68,3 +68,9 @@ This community project is based on the author's earlier
 development workflow as a reference. It is not an official Universal Devices
 plugin or store release. The original MIT notice is retained; the new code
 and documentation are also available under [MIT](LICENSE).
+
+## Support
+
+For questions or Beta feedback, email [kevin@kevin-graff.com](mailto:kevin@kevin-graff.com).
+Please include the plugin/library version and a short description; redact
+passwords, PG3INIT, auth tokens and other private information from logs.

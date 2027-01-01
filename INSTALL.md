@@ -164,3 +164,9 @@ outputs_enabled false. Use [BENCH_TEST.md](BENCH_TEST.md) for remaining checks.
 - To roll back, stop or delete only your new development plugin after
   verifying the slot and saving any configuration needed. Leave the original
   plugin, system Python and broker alone.
+
+## Support
+
+For questions or Beta feedback, email [kevin@kevin-graff.com](mailto:kevin@kevin-graff.com).
+Please include the plugin/library version and a short description; redact
+passwords, PG3INIT, auth tokens and other private information from logs.

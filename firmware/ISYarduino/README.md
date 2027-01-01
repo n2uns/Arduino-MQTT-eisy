@@ -107,3 +107,9 @@ happened, including when an interlock prevents a request from being applied.
 The caller initializes Serial (115200 baud in BenchTest). Messages can be
 skipped when the serial buffer is full; serial diagnostics never write log files
 to ESP32 storage.
+
+## Support
+
+For questions or Beta feedback, email [kevin@kevin-graff.com](mailto:kevin@kevin-graff.com).
+Please include the plugin/library version and a short description; redact
+passwords, PG3INIT, auth tokens and other private information from logs.
